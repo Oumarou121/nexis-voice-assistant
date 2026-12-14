@@ -5,3 +5,15 @@ __pycache__/
 .env.*
 !.env.example
 .pytest_cache/
+data/
+artifacts/
+
+# Local credentials and machine-specific files
+*.pem
+*.key
+secrets/
+
+# Local caches and logs
+.ruff_cache/
+.mypy_cache/
+*.log
