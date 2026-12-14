@@ -21,7 +21,7 @@ async function checkStatus() {
     const data = await api("/status");
     const status = data.state.charAt(0).toUpperCase() + data.state.slice(1);
     byId("statusText").textContent = status;
-    byId("roomLabel").textContent = `Room: ${data.room}`;
+    byId("roomLabel").textContent = data.room;
     byId("statusIndicator").classList.toggle("active", data.agent_running);
     byId("startAgentBtn").classList.toggle("hidden", data.agent_running);
     byId("stopAgentBtn").classList.toggle("hidden", !data.agent_running);
