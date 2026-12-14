@@ -1,70 +1,6 @@
 {
  "url": "http://127.0.0.1:8001/",
  "views": {
-  "desktop": {
-   "width": 1440,
-   "height": 900,
-   "navH": 52,
-   "scrollHeight": 902,
-   "screens": 1,
-   "sections": [
-    {
-     "n": 1,
-     "tag": "section",
-     "id": "",
-     "cls": "page-heading",
-     "top": 89,
-     "h": 79,
-     "hScreens": 0.09,
-     "offGrid": 79,
-     "tiles": [
-      {
-       "file": "desktop-sec-01-a.jpg",
-       "scrollY": 2,
-       "cutTop": 87,
-       "height": 79
-      }
-     ]
-    },
-    {
-     "n": 2,
-     "tag": "section",
-     "id": "",
-     "cls": "runtime-bar",
-     "top": 168,
-     "h": 66,
-     "hScreens": 0.07,
-     "offGrid": 66,
-     "tiles": [
-      {
-       "file": "desktop-sec-02-a.jpg",
-       "scrollY": 2,
-       "cutTop": 166,
-       "height": 66
-      }
-     ]
-    },
-    {
-     "n": 3,
-     "tag": "div",
-     "id": "",
-     "cls": "content-grid",
-     "top": 248,
-     "h": 568,
-     "hScreens": 0.63,
-     "offGrid": 568,
-     "tiles": [
-      {
-       "file": "desktop-sec-03-a.jpg",
-       "scrollY": 2,
-       "cutTop": 246,
-       "height": 568
-      }
-     ]
-    }
-   ],
-   "consoleErrors": []
-  },
   "mobile": {
    "width": 390,
    "height": 844,
@@ -144,7 +80,71 @@
     }
    ],
    "consoleErrors": []
+  },
+  "desktop": {
+   "width": 1440,
+   "height": 900,
+   "navH": 52,
+   "scrollHeight": 902,
+   "screens": 1,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "section",
+     "id": "",
+     "cls": "page-heading",
+     "top": 89,
+     "h": 79,
+     "hScreens": 0.09,
+     "offGrid": 79,
+     "tiles": [
+      {
+       "file": "desktop-sec-01-a.jpg",
+       "scrollY": 2,
+       "cutTop": 87,
+       "height": 79
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "section",
+     "id": "",
+     "cls": "runtime-bar",
+     "top": 168,
+     "h": 66,
+     "hScreens": 0.07,
+     "offGrid": 66,
+     "tiles": [
+      {
+       "file": "desktop-sec-02-a.jpg",
+       "scrollY": 2,
+       "cutTop": 166,
+       "height": 66
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tag": "div",
+     "id": "",
+     "cls": "content-grid",
+     "top": 248,
+     "h": 568,
+     "hScreens": 0.63,
+     "offGrid": 568,
+     "tiles": [
+      {
+       "file": "desktop-sec-03-a.jpg",
+       "scrollY": 2,
+       "cutTop": 246,
+       "height": 568
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
   }
  },
- "at": "2026-12-14T13:11:20.027Z"
+ "at": "2026-12-14T13:18:20.312Z"
 }
