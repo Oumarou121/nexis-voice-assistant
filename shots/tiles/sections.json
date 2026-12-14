@@ -4,23 +4,25 @@
   "desktop": {
    "width": 1440,
    "height": 900,
-   "navH": 0,
-   "scrollHeight": 979,
-   "screens": 1.09,
+   "navH": 52,
+   "scrollHeight": 902,
+   "screens": 1,
    "sections": [
     {
      "n": 1,
-     "tag": "header",
+     "tag": "section",
      "id": "",
-     "cls": "topline",
-     "top": 0,
-     "h": 78,
+     "cls": "page-heading",
+     "top": 89,
+     "h": 79,
      "hScreens": 0.09,
-     "offGrid": 78,
+     "offGrid": 79,
      "tiles": [
       {
        "file": "desktop-sec-01-a.jpg",
-       "scrollY": 0
+       "scrollY": 2,
+       "cutTop": 87,
+       "height": 79
       }
      ]
     },
@@ -28,15 +30,17 @@
      "n": 2,
      "tag": "section",
      "id": "",
-     "cls": "intro",
-     "top": 78,
-     "h": 186,
-     "hScreens": 0.21,
-     "offGrid": 186,
+     "cls": "runtime-bar",
+     "top": 168,
+     "h": 66,
+     "hScreens": 0.07,
+     "offGrid": 66,
      "tiles": [
       {
        "file": "desktop-sec-02-a.jpg",
-       "scrollY": 78
+       "scrollY": 2,
+       "cutTop": 166,
+       "height": 66
       }
      ]
     },
@@ -44,53 +48,17 @@
      "n": 3,
      "tag": "div",
      "id": "",
-     "cls": "status-strip",
-     "top": 264,
-     "h": 52,
-     "hScreens": 0.06,
-     "offGrid": 52,
+     "cls": "content-grid",
+     "top": 248,
+     "h": 568,
+     "hScreens": 0.63,
+     "offGrid": 568,
      "tiles": [
       {
        "file": "desktop-sec-03-a.jpg",
-       "scrollY": 79,
-       "cutTop": 185,
-       "height": 52
-      }
-     ]
-    },
-    {
-     "n": 4,
-     "tag": "div",
-     "id": "",
-     "cls": "layout",
-     "top": 316,
-     "h": 583,
-     "hScreens": 0.65,
-     "offGrid": 583,
-     "tiles": [
-      {
-       "file": "desktop-sec-04-a.jpg",
-       "scrollY": 79,
-       "cutTop": 237,
-       "height": 583
-      }
-     ]
-    },
-    {
-     "n": 5,
-     "tag": "footer",
-     "id": "",
-     "cls": "footer",
-     "top": 899,
-     "h": 80,
-     "hScreens": 0.09,
-     "offGrid": 80,
-     "tiles": [
-      {
-       "file": "desktop-sec-05-a.jpg",
-       "scrollY": 79,
-       "cutTop": 820,
-       "height": 80
+       "scrollY": 2,
+       "cutTop": 246,
+       "height": 568
       }
      ]
     }
@@ -100,23 +68,23 @@
   "mobile": {
    "width": 390,
    "height": 844,
-   "navH": 0,
-   "scrollHeight": 983,
-   "screens": 1.16,
+   "navH": 52,
+   "scrollHeight": 1447,
+   "screens": 1.71,
    "sections": [
     {
      "n": 1,
-     "tag": "header",
+     "tag": "section",
      "id": "",
-     "cls": "topline",
-     "top": 58,
-     "h": 66,
-     "hScreens": 0.08,
-     "offGrid": 66,
+     "cls": "page-heading",
+     "top": 81,
+     "h": 87,
+     "hScreens": 0.1,
+     "offGrid": 87,
      "tiles": [
       {
        "file": "mobile-sec-01-a.jpg",
-       "scrollY": 58
+       "scrollY": 81
       }
      ]
     },
@@ -124,15 +92,15 @@
      "n": 2,
      "tag": "section",
      "id": "",
-     "cls": "intro",
-     "top": 124,
-     "h": 120,
-     "hScreens": 0.14,
-     "offGrid": 120,
+     "cls": "runtime-bar",
+     "top": 168,
+     "h": 104,
+     "hScreens": 0.12,
+     "offGrid": 104,
      "tiles": [
       {
        "file": "mobile-sec-02-a.jpg",
-       "scrollY": 124
+       "scrollY": 168
       }
      ]
     },
@@ -140,35 +108,37 @@
      "n": 3,
      "tag": "div",
      "id": "",
-     "cls": "status-strip",
-     "top": 244,
-     "h": 52,
-     "hScreens": 0.06,
-     "offGrid": 52,
+     "cls": "content-grid",
+     "top": 283,
+     "h": 1009,
+     "hScreens": 1.2,
+     "offGrid": 165,
      "tiles": [
       {
        "file": "mobile-sec-03-a.jpg",
-       "scrollY": 139,
-       "cutTop": 105,
-       "height": 52
+       "scrollY": 283
+      },
+      {
+       "file": "mobile-sec-03-b.jpg",
+       "scrollY": 448
       }
      ]
     },
     {
      "n": 4,
-     "tag": "div",
+     "tag": "footer",
      "id": "",
-     "cls": "layout",
-     "top": 296,
-     "h": 647,
-     "hScreens": 0.77,
-     "offGrid": 647,
+     "cls": "page-footer",
+     "top": 1312,
+     "h": 51,
+     "hScreens": 0.06,
+     "offGrid": 51,
      "tiles": [
       {
        "file": "mobile-sec-04-a.jpg",
-       "scrollY": 139,
-       "cutTop": 157,
-       "height": 647
+       "scrollY": 603,
+       "cutTop": 709,
+       "height": 51
       }
      ]
     }
@@ -176,5 +146,5 @@
    "consoleErrors": []
   }
  },
- "at": "2026-12-14T12:57:18.679Z"
+ "at": "2026-12-14T13:11:20.027Z"
 }

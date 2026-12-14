@@ -1,5 +1,4 @@
 "use strict";
-
 let room = null;
 const byId = (id) => document.getElementById(id);
 
@@ -16,30 +15,45 @@ function showMessage(message, kind = "success") {
   node.className = `message ${kind}`;
 }
 
+function stateLabel(state) {
+  return ({ stopped: "\u00C0 l'arr\u00eat", starting: "D\u00e9marrage...", running: "En service", stopping: "Arr\u00eat en cours", failed: "\u00c9chec" })[state] || state;
+}
+
 async function checkStatus() {
   try {
     const data = await api("/status");
-    const status = data.state.charAt(0).toUpperCase() + data.state.slice(1);
-    byId("statusText").textContent = status;
+    const label = stateLabel(data.state);
+    byId("statusText").textContent = label;
     byId("roomLabel").textContent = data.room;
+    byId("roomInline").textContent = data.room;
     byId("statusIndicator").classList.toggle("active", data.agent_running);
+    byId("topIndicator").classList.toggle("active", data.agent_running);
     byId("startAgentBtn").classList.toggle("hidden", data.agent_running);
     byId("stopAgentBtn").classList.toggle("hidden", !data.agent_running);
+    byId("liveTag").textContent = data.agent_running ? label : "A L'ARRET";
+    byId("liveTag").classList.toggle("active", data.agent_running);
+    byId("liveTag").classList.toggle("error", data.state === "failed");
+    byId("visualState").textContent = data.agent_running ? "Agent pret a converser" : "Agent en attente";
+    byId("stageDetail").textContent = data.agent_running ? "L'agent est dans la salle. Connectez votre microphone." : "D\u00e9marrez l'agent pour ouvrir la session vocale.";
     if (data.error) showMessage(data.error, "error");
   } catch (error) {
-    byId("statusText").textContent = "API unavailable";
+    byId("statusText").textContent = "API indisponible";
+    byId("liveTag").textContent = "HORS LIGNE";
+    byId("liveTag").classList.add("error");
+    byId("visualState").textContent = "Service indisponible";
+    byId("stageDetail").textContent = "Verifiez que le serveur Nexis est demarre.";
     showMessage(error.message, "error");
   }
 }
 
 async function connectToRoom() {
   if (!window.LivekitClient) {
-    showMessage("LiveKit browser SDK did not load. Check your internet connection and reload.", "error");
+    showMessage("Le SDK LiveKit ne s'est pas charge. Verifiez votre connexion puis rechargez.", "error");
     return;
   }
   const identity = byId("identity").value.trim();
   if (!identity) {
-    showMessage("Enter a room identity first.", "error");
+    showMessage("Saisissez une identite pour la salle.", "error");
     return;
   }
   byId("connectBtn").disabled = true;
@@ -60,12 +74,14 @@ async function connectToRoom() {
     await room.connect(credentials.url, credentials.token);
     await room.localParticipant.setMicrophoneEnabled(true);
     updateConnection(true);
-    byId("connectionText").textContent = `Connected to ${credentials.room} as ${identity}.`;
-    showMessage("Microphone connected. You can start speaking.");
+    byId("connectionText").textContent = `Connect\u00e9 \u00e0 ${credentials.room} avec l'identit\u00e9 ${identity}.`;
+    byId("connectionLabel").textContent = "Connect\u00e9";
+    byId("connectionIndicator").classList.add("active");
+    showMessage("Microphone connecte. Vous pouvez parler.");
   } catch (error) {
     if (room) await room.disconnect().catch(() => {});
     room = null;
-    showMessage(`Could not connect: ${error.message}`, "error");
+    showMessage(`Connexion impossible : ${error.message}`, "error");
   } finally {
     byId("connectBtn").disabled = false;
   }
@@ -75,13 +91,15 @@ function updateConnection(connected) {
   byId("connectBtn").classList.toggle("hidden", connected);
   byId("disconnectBtn").classList.toggle("hidden", !connected);
   byId("identity").disabled = connected;
+  byId("connectionLabel").textContent = connected ? "Connect\u00e9" : "Non connect\u00e9";
+  byId("connectionIndicator").classList.toggle("active", connected);
 }
 
 async function disconnectFromRoom() {
   if (room) await room.disconnect();
   room = null;
   updateConnection(false);
-  byId("connectionText").textContent = "Disconnected from the voice room.";
+  byId("connectionText").textContent = "Microphone d\u00e9connect\u00e9 de la salle.";
 }
 
 async function startAgent() {
@@ -117,6 +135,16 @@ byId("stopAgentBtn").addEventListener("click", stopAgent);
 byId("identity").addEventListener("keydown", (event) => {
   if (event.key === "Enter" && !room) connectToRoom();
 });
+byId("themeToggle").addEventListener("click", () => {
+  const root = document.documentElement;
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  localStorage.setItem("nexis-theme", next);
+  byId("themeToggle").textContent = next === "dark" ? "L" : "S";
+});
+const savedTheme = localStorage.getItem("nexis-theme");
+if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
+byId("themeToggle").textContent = document.documentElement.dataset.theme === "dark" ? "L" : "S";
 window.addEventListener("beforeunload", () => { if (room) room.disconnect(); });
 checkStatus();
 setInterval(checkStatus, 3000);

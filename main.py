@@ -13,6 +13,7 @@ from typing import Any
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from livekit import api
 
 from agent_runner import run_agent
@@ -41,6 +42,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="Nexis Voice Assistant", version="2.0.0", lifespan=lifespan)
+app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 
 
 def credentials() -> tuple[str, str, str]:

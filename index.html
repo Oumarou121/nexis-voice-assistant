@@ -1,1 +1,110 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101715"><meta name="description" content="Start a LiveKit voice agent, connect a microphone, and try simulated smart-home controls."><title>Nexis | Voice room</title><link rel="stylesheet" href="/styles.css"></head><body><aside class="rail"><a class="brand" href="/"><span class="brand-icon">N</span><span>NEXIS<span class="brand-sub">VOICE SYSTEM</span></span></a><div class="rail-section">WORKSPACE</div><a class="rail-link" href="#room"?- &nbsp; Voice room</a><div class="rail-section">CONNECTION</div><div class="rail-note"><span class="led" id="sideLed"></span> <span id="sideStatus">Checking</span></div><div class="rail-footer">LOCAL CONTROL<br>FASTAPI - LIVEKIT</div></aside><main class="main" id="room"><header class="topline"><div><span class="crumb">WORKSPACE / VOICE ROOM</span><h1>Voice assistant</h1></div><span class="room-chip">ROOM <b id="roomLabel">demo-room</b></span></header><section class="intro"><div><p class="eyebrow">REAL-TIME CONVERSATION</p><h2>Talk to the room.</h2><p>Start the agent, then connect your microphone. Device actions are simulated.</p></div><div class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></section><div class="status-strip"><span class="led" id="statusIndicator"></span><span class="status-kicker">AGENT</span><strong id="statusText">Checking&</strong><span>-</span><span class="status-kicker">ROOM</span><strong id="stripRoom">demo-room</strong><span class="spacer"></span><span id="liveTag">IDLE</span></div><div class="layout"><section class="pane conversation"><header class="pane-head"><div><p class="eyebrow">SESSION CONTROL</p><h2>Room session</h2></div><span class="pane-index">01</span></header><div class="visual"><div class="orbit"></div><div class="orbit b"></div><div class="core">N</div><div class="caption"><span class="led" id="visualLed"></span> <span id="visualState">AGENT STOPPED</span></div></div><div class="agent-actions"><div class="control-copy"><strong>Assistant runtime</strong><span>Start or stop the LiveKit agent.</span></div><div class="button-row"><button class="btn btn-primary" id="startAgentBtn">Start assistant</button><button class="btn btn-danger hidden" id="stopAgentBtn">Stop assistant</button></div></div><section class="connect-block"><div class="form-group"><label for="identity">Room identity</label><input id="identity" maxlength="64" value="browser-user" autocomplete="off"></div><div class="button-row"><button class="btn btn-connect" id="connectBtn">Connect microphone</button><button class="btn btn-disconnect hidden" id="disconnectBtn">Disconnect</button></div><p class="subtitle" id="connectionText">Your browser will ask for microphone access when you connect.</p></section><div id="remoteAudio" aria-live="polite"></div><div id="agentMessage" class="message hidden" role="status"></div></section><aside class="side-stack"><section class="pane checklist"><header class="pane-head"><div><p class="eyebrow">QUICK START</p><h2>Try the demo</h2></div><span class="pane-index">02</span></header><ol><li><p>01 &nbsp; Start assistant; wait for <b>Running</b>.</p></li><li><p>02 &nbsp; Connect your microphone.</p></li><li><p>03 &nbsp; Ask it to switch a simulated light.</p></li><li><p>04 &nbsp; Disconnect and stop the agent.</p></li></ol></section><section class="pane"><header class="pane-head"><div><p class="eyebrow">TOOL CONTEXT</p><h2>Available rooms</h2></div><span class="pane-index">03</span></header><div class="device-list"><div>Living room <span class="device-state">SIMULATED</span></div><div>Bedroom <span class="device-state">SIMULATED</span></div><div>Kitchen <span class="device-state">SIMULATED</span></div><div>Office <span class="device-state">SIMULATED</span></div></div></section></aside></div><footer class="footer">NEXIS VOICE ASSISTANT <span>FASTAPI - LIVEKIT AGENTS - ACTIONS SIMULATED</span></footer></main><script src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.3/dist/livekit-client.umd.min.js"></script><script src="/script.js"></script></body></html>
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5f3">
+  <meta name="description" content="D&eacute;marrez l'agent vocal Nexis, connectez un microphone et essayez les commandes domotiques simulees.">
+  <title>Nexis | Assistant vocal</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-left">
+      <span class="app-switch" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="module-mark" aria-hidden="true">N</span>
+      <a class="brand" href="/" aria-label="Accueil Nexis, assistant vocal"><strong>Nexis</strong><span>Assistant vocal</span></a>
+    </div>
+    <nav class="desktop-nav" aria-label="Navigation principale">
+      <a class="nav-link current" href="#conversation" aria-current="page">Conversation</a>
+      <a class="nav-link" href="#guide">Guide</a>
+    </nav>
+    <div class="appbar-right">
+      <span class="room-indicator"><span class="state-dot" id="topIndicator"></span><span id="roomLabel">demo-room</span></span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Basculer le theme clair ou sombre" title="Basculer le theme">A</button>
+      <span class="account-avatar" aria-label="Utilisateur">O</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="page-kicker"><span>ESPACE DE TRAVAIL</span><span class="crumb-separator">/</span><span>ASSISTANT VOCAL</span></div>
+    <section class="page-heading">
+      <div><h1>Assistant vocal</h1><p>G&eacute;rez la session LiveKit et connectez votre microphone.</p></div>
+      <span class="environment-tag">ENVIRONNEMENT DE D&Eacute;MO</span>
+    </section>
+
+    <section class="runtime-bar" aria-label="Etat de l'agent vocal">
+      <div class="runtime-status">
+        <span class="state-dot" id="statusIndicator"></span>
+        <div><span class="field-caption">AGENT VOCAL</span><strong id="statusText">Verification...</strong></div>
+      </div>
+      <span class="vertical-rule"></span>
+      <div class="runtime-room"><span class="field-caption">SALLE</span><strong id="roomInline">demo-room</strong></div>
+      <span class="runtime-spacer"></span>
+      <span class="state-pill" id="liveTag">A L'ARRET</span>
+      <div class="runtime-actions">
+        <button class="button button-primary" id="startAgentBtn" type="button"><span class="button-icon">+</span>Demarrer l'agent</button>
+        <button class="button button-quiet hidden" id="stopAgentBtn" type="button">Arreter l'agent</button>
+      </div>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel session-panel" id="conversation" aria-labelledby="sessionTitle">
+        <div class="panel-heading">
+          <div><span class="section-index">01</span><div><span class="field-caption">SESSION LIVEKIT</span><h2 id="sessionTitle">Salle de conversation</h2></div></div>
+          <span class="panel-room">demo-room</span>
+        </div>
+
+        <div class="session-stage">
+          <div class="voice-emblem" aria-hidden="true">
+            <span class="emblem-ring ring-outer"></span><span class="emblem-ring ring-inner"></span>
+            <span class="emblem-core"><span class="emblem-letter">N</span></span>
+          </div>
+          <div class="stage-copy"><strong id="visualState">Agent en attente</strong><span id="stageDetail">D&eacute;marrez l'agent pour ouvrir la session vocale.</span></div>
+        </div>
+
+        <div class="connection-head"><div><span class="field-caption">VOTRE CONNEXION</span><h3>Microphone</h3></div><span class="connection-state"><span class="state-dot" id="connectionIndicator"></span><span id="connectionLabel">Non connect&eacute;</span></span></div>
+        <div class="connect-form">
+          <div class="form-field"><label for="identity">Identit&eacute; dans la salle</label><input type="text" id="identity" maxlength="64" value="browser-user" autocomplete="off"></div>
+          <div class="connect-actions">
+            <button class="button button-connect" id="connectBtn" type="button">Connecter le microphone</button>
+            <button class="button button-quiet hidden" id="disconnectBtn" type="button">D&eacute;connecter</button>
+          </div>
+        </div>
+        <p class="helper-text" id="connectionText">Votre navigateur demandera l'acc&egrave;s au microphone au moment de la connexion.</p>
+        <div id="remoteAudio" aria-live="polite"></div>
+        <div id="agentMessage" class="message hidden" role="status"></div>
+      </section>
+
+      <aside class="side-column">
+        <section class="panel guide-panel" id="guide" aria-labelledby="guideTitle">
+          <div class="panel-heading"><div><span class="section-index">02</span><div><span class="field-caption">PRISE EN MAIN</span><h2 id="guideTitle">Comment essayer</h2></div></div></div>
+          <ol class="steps">
+            <li><span class="step-number">01</span><span>D&eacute;marrez l'agent et attendez l'&eacute;tat <strong>En service</strong>.</span></li>
+            <li><span class="step-number">02</span><span>Connectez le microphone a la meme salle.</span></li>
+            <li><span class="step-number">03</span><span>Demandez d'allumer ou d'eteindre une lumiere simulee.</span></li>
+            <li><span class="step-number">04</span><span>D&eacute;connectez le microphone puis arr&ecirc;tez l'agent.</span></li>
+          </ol>
+        </section>
+
+        <section class="panel rooms-panel" aria-labelledby="roomsTitle">
+          <div class="panel-heading"><div><span class="section-index">03</span><div><span class="field-caption">OUTILS DE DEMONSTRATION</span><h2 id="roomsTitle">Pi&egrave;ces disponibles</h2></div></div></div>
+          <div class="room-list">
+            <div class="room-row"><span class="room-symbol">S</span><span>Salon</span><span class="simulated-tag">SIMUL&Eacute;</span></div>
+            <div class="room-row"><span class="room-symbol">C</span><span>Chambre</span><span class="simulated-tag">SIMUL&Eacute;</span></div>
+            <div class="room-row"><span class="room-symbol">K</span><span>Cuisine</span><span class="simulated-tag">SIMUL&Eacute;</span></div>
+            <div class="room-row"><span class="room-symbol">B</span><span>Salle de bain</span><span class="simulated-tag">SIMUL&Eacute;</span></div>
+            <div class="room-row"><span class="room-symbol">B</span><span>Bureau</span><span class="simulated-tag">SIMUL&Eacute;</span></div>
+          </div>
+          <p class="panel-note">Les commandes modifient un &eacute;tat de d&eacute;monstration en m&eacute;moire.</p>
+        </section>
+      </aside>
+    </div>
+    <footer class="page-footer"><span>NEXIS � ASSISTANT VOCAL</span><span>FASTAPI � LIVEKIT AGENTS � ACTIONS SIMULEES</span></footer>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Navigation de la page"><a class="current" href="#conversation"><span class="mobile-nav-icon">01</span>Conversation</a><a href="#guide"><span class="mobile-nav-icon">02</span>Guide</a></nav>
+  <script src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.3/dist/livekit-client.umd.min.js"></script>
+  <script src="/script.js"></script>
+</body>
+</html>
