@@ -52,9 +52,9 @@ The assistant supports `living_room`, `bedroom`, `kitchen`, `bathroom`, and `off
 
 This is a development demo. It needs network access to LiveKit and OpenAI services, incurs provider usage costs, and is not configured for multi-tenant/public deployment. The UI uses the LiveKit browser SDK from jsDelivr.
 
-## Upstream and attribution
+## Origin, standalone status and attribution
 
-This is a modified local copy of [LivekitVoiceAssistant](https://github.com/Oumarou121/LivekitVoiceAssistant). See [UPSTREAM.md](UPSTREAM.md) for its source revision and the work in this copy.
+This is a newly created standalone GitHub repository, not a GitHub fork. Its history retains the earlier voice-assistant starting commit by Ahmed; Oumarou's later work adds a LiveKit Agents session, typed simulated-light tools, managed start/stop controls, room-scoped tokens, and a Nexis-themed browser client. See `UPSTREAM.md` for provenance and retain the applicable source credits and licence.
 
 ## Maintainer
 

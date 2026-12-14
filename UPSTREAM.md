@@ -1,5 +1,5 @@
-# Upstream project provenance
+# Source history and attribution
 
-This local copy started from `Oumarou121/LivekitVoiceAssistant` at commit `5613591be744184d64cdac4c98aeef44d02d1c2a`.
+This GitHub repository was created independently and is not marked as a fork. Its Git history begins with the earlier voice-assistant project commit by Ahmed (`a018a2d`). Oumarou's work begins at `87649b4` and extends the demo with a LiveKit Agents session, typed simulated-light tools, managed agent lifecycle, short-lived room tokens, and a Nexis-themed browser client.
 
-The local `Nexis Voice Assistant` changes replace the prior transcript-listener placeholder with a LiveKit Agents session configured for STT/LLM/TTS, typed simulated-light tools, a managed start/stop lifecycle, short-lived room-scoped tokens, and a browser client that joins with microphone audio. Preserve upstream attribution and applicable license terms when creating a new public repository.
+The new repository has no GitHub fork relationship, but its starting code derives from the earlier project. Preserve the original credits and applicable licence terms when redistributing it.
