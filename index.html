@@ -1,102 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LiveKit Voice Assistant</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nexis Voice Assistant</title>
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="header-content">
-                <h1>🎙️ LiveKit Voice Assistant</h1>
-                <p>Real-time AI Voice Communication Platform</p>
-            </div>
-        </header>
-
-        <main>
-            <div class="dashboard">
-                <!-- Status Section -->
-                <section class="card status-card">
-                    <h2>Agent Status</h2>
-                    <div class="status-display">
-                        <div class="status-indicator" id="statusIndicator"></div>
-                        <span id="statusText">Checking...</span>
-                    </div>
-                    <button class="btn btn-secondary" onclick="checkStatus()">Refresh Status</button>
-                </section>
-
-                <!-- Token Generation Section -->
-                <section class="card token-card">
-                    <h2>Generate Token</h2>
-                    <div class="form-group">
-                        <label for="identity">User Identity:</label>
-                        <input 
-                            type="text" 
-                            id="identity" 
-                            placeholder="e.g., browser-user" 
-                            value="browser-user"
-                        >
-                    </div>
-                    <button class="btn btn-primary" onclick="generateToken()">Generate Token</button>
-                    
-                    <div id="tokenResult" class="token-result hidden">
-                        <h3>Connection Details</h3>
-                        <div class="token-info">
-                            <div class="token-field">
-                                <label>LiveKit URL:</label>
-                                <code id="tokenUrl"></code>
-                                <button class="copy-btn" onclick="copyToClipboard('tokenUrl')">Copy</button>
-                            </div>
-                            <div class="token-field">
-                                <label>Access Token:</label>
-                                <code id="tokenValue"></code>
-                                <button class="copy-btn" onclick="copyToClipboard('tokenValue')">Copy</button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Agent Control Section -->
-                <section class="card agent-card">
-                    <h2>Agent Control</h2>
-                    <p class="subtitle">Start the AI voice assistant to begin conversations</p>
-                    <button 
-                        class="btn btn-success" 
-                        id="startAgentBtn"
-                        onclick="startAgent()"
-                    >
-                        ▶️ Start Agent
-                    </button>
-                    <button 
-                        class="btn btn-danger hidden" 
-                        id="stopAgentBtn"
-                        onclick="stopAgent()"
-                    >
-                        ⏹️ Stop Agent
-                    </button>
-                    <div id="agentMessage" class="message hidden"></div>
-                </section>
-
-                <!-- Info Section -->
-                <section class="card info-card">
-                    <h2>How It Works</h2>
-                    <ol>
-                        <li><strong>Generate Token:</strong> Create an access token to connect to the LiveKit room</li>
-                        <li><strong>Start Agent:</strong> Launch the AI voice assistant</li>
-                        <li><strong>Connect:</strong> Join the "demo-room" with your token</li>
-                        <li><strong>Communicate:</strong> Talk to the AI voice assistant in real-time</li>
-                    </ol>
-                </section>
-            </div>
-        </main>
-
-        <footer>
-            <p>LiveKit Voice Assistant • Powered by FastAPI & AI</p>
-        </footer>
-    </div>
-
-    <script src="script.js"></script>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <p class="eyebrow">NEXIS · REAL-TIME VOICE AI</p>
+        <h1>Voice Assistant</h1>
+        <p>Join a LiveKit room and talk to a smart-home assistant. Device actions are simulated.</p>
+      </div>
+    </header>
+    <main>
+      <div class="dashboard">
+        <section class="card status-card">
+          <h2>Agent status</h2>
+          <div class="status-display"><div class="status-indicator" id="statusIndicator"></div><span id="statusText">Checking…</span></div>
+          <p class="subtitle" id="roomLabel">Room: demo-room</p>
+          <div class="button-row">
+            <button class="btn btn-success" id="startAgentBtn" type="button">Start assistant</button>
+            <button class="btn btn-danger hidden" id="stopAgentBtn" type="button">Stop assistant</button>
+          </div>
+        </section>
+        <section class="card token-card">
+          <h2>Join the voice room</h2>
+          <div class="form-group">
+            <label for="identity">Your room identity</label>
+            <input type="text" id="identity" maxlength="64" value="browser-user" autocomplete="off">
+          </div>
+          <div class="button-row">
+            <button class="btn btn-primary" id="connectBtn" type="button">Connect microphone</button>
+            <button class="btn btn-secondary hidden" id="disconnectBtn" type="button">Disconnect</button>
+          </div>
+          <p class="subtitle" id="connectionText">Your browser will ask for microphone permission when you connect.</p>
+          <div id="remoteAudio" aria-live="polite"></div>
+        </section>
+        <section class="card info-card">
+          <h2>How to try it</h2>
+          <ol>
+            <li>Start the assistant and wait until its status is <strong>Running</strong>.</li>
+            <li>Connect your microphone to the same room.</li>
+            <li>Ask it to switch a simulated room light on or off.</li>
+            <li>Stop the assistant when you finish.</li>
+          </ol>
+          <p class="subtitle">Available rooms: living room, bedroom, kitchen, bathroom, office.</p>
+        </section>
+        <div id="agentMessage" class="message hidden" role="status"></div>
+      </div>
+    </main>
+    <footer><p>Nexis Voice Assistant · FastAPI · LiveKit Agents</p></footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.3/dist/livekit-client.umd.min.js"></script>
+  <script src="/script.js"></script>
 </body>
 </html>

@@ -1,158 +1,122 @@
-// API Base URL
-const API_BASE = 'http://127.0.0.1:8000';
+"use strict";
 
-// Initialize on page load
-document.addEventListener('DOMContentLoaded', () => {
-    checkStatus();
-    // Check status every 5 seconds
-    setInterval(checkStatus, 5000);
-});
+let room = null;
+const byId = (id) => document.getElementById(id);
 
-/**
- * Check agent status
- */
+async function api(path, options = {}) {
+  const response = await fetch(path, { headers: { "Accept": "application/json", ...(options.headers || {}) }, ...options });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.detail || `Request failed (${response.status})`);
+  return data;
+}
+
+function showMessage(message, kind = "success") {
+  const node = byId("agentMessage");
+  node.textContent = message;
+  node.className = `message ${kind}`;
+}
+
 async function checkStatus() {
-    try {
-        const response = await fetch(`${API_BASE}/status`);
-        const data = await response.json();
-        
-        const statusIndicator = document.getElementById('statusIndicator');
-        const statusText = document.getElementById('statusText');
-        const startBtn = document.getElementById('startAgentBtn');
-        const stopBtn = document.getElementById('stopAgentBtn');
-        
-        if (data.agent_running) {
-            statusIndicator.classList.add('active');
-            statusText.textContent = '✓ Agent is Running';
-            statusText.style.color = '#10b981';
-            startBtn.classList.add('hidden');
-            stopBtn.classList.remove('hidden');
-        } else {
-            statusIndicator.classList.remove('active');
-            statusText.textContent = '✗ Agent is Stopped';
-            statusText.style.color = '#ef4444';
-            startBtn.classList.remove('hidden');
-            stopBtn.classList.add('hidden');
-        }
-    } catch (error) {
-        console.error('Error checking status:', error);
-        document.getElementById('statusText').textContent = '⚠️ Unable to check status';
-    }
+  try {
+    const data = await api("/status");
+    const status = data.state.charAt(0).toUpperCase() + data.state.slice(1);
+    byId("statusText").textContent = status;
+    byId("roomLabel").textContent = `Room: ${data.room}`;
+    byId("statusIndicator").classList.toggle("active", data.agent_running);
+    byId("startAgentBtn").classList.toggle("hidden", data.agent_running);
+    byId("stopAgentBtn").classList.toggle("hidden", !data.agent_running);
+    if (data.error) showMessage(data.error, "error");
+  } catch (error) {
+    byId("statusText").textContent = "API unavailable";
+    showMessage(error.message, "error");
+  }
 }
 
-/**
- * Generate access token for LiveKit room
- */
-async function generateToken() {
-    const identityInput = document.getElementById('identity');
-    const identity = identityInput.value.trim() || 'browser-user';
-    
-    if (!identity) {
-        showMessage('Please enter a user identity', 'error');
-        return;
-    }
-
-    try {
-        const response = await fetch(`${API_BASE}/token?identity=${encodeURIComponent(identity)}`);
-        
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        
-        const data = await response.json();
-        
-        // Display token results
-        document.getElementById('tokenUrl').textContent = data.url;
-        document.getElementById('tokenValue').textContent = data.token;
-        document.getElementById('tokenResult').classList.remove('hidden');
-        
-        showMessage('Token generated successfully!', 'success');
-    } catch (error) {
-        console.error('Error generating token:', error);
-        showMessage('Failed to generate token: ' + error.message, 'error');
-    }
-}
-
-/**
- * Start the AI agent
- */
-async function startAgent() {
-    try {
-        const response = await fetch(`${API_BASE}/start_agent`);
-        
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        
-        const data = await response.json();
-        showMessage(data.message, 'success');
-        
-        // Update status after a short delay
-        setTimeout(checkStatus, 500);
-    } catch (error) {
-        console.error('Error starting agent:', error);
-        showMessage('Failed to start agent: ' + error.message, 'error');
-    }
-}
-
-/**
- * Stop the AI agent (placeholder function)
- */
-function stopAgent() {
-    showMessage('Agent stop functionality coming soon', 'success');
-    // You can implement actual stop endpoint in your FastAPI backend
-}
-
-/**
- * Copy text to clipboard
- */
-function copyToClipboard(elementId) {
-    const element = document.getElementById(elementId);
-    const text = element.textContent;
-    
-    navigator.clipboard.writeText(text).then(() => {
-        const button = event.target;
-        const originalText = button.textContent;
-        
-        button.textContent = '✓ Copied!';
-        button.style.background = 'rgba(16, 185, 129, 0.3)';
-        button.style.borderColor = '#10b981';
-        button.style.color = '#10b981';
-        
-        setTimeout(() => {
-            button.textContent = originalText;
-            button.style.background = '';
-            button.style.borderColor = '';
-            button.style.color = '';
-        }, 2000);
-    }).catch(err => {
-        console.error('Failed to copy:', err);
-        showMessage('Failed to copy to clipboard', 'error');
+async function connectToRoom() {
+  if (!window.LivekitClient) {
+    showMessage("LiveKit browser SDK did not load. Check your internet connection and reload.", "error");
+    return;
+  }
+  const identity = byId("identity").value.trim();
+  if (!identity) {
+    showMessage("Enter a room identity first.", "error");
+    return;
+  }
+  byId("connectBtn").disabled = true;
+  try {
+    const credentials = await api(`/token?identity=${encodeURIComponent(identity)}`);
+    room = new LivekitClient.Room();
+    room.on(LivekitClient.RoomEvent.TrackSubscribed, (track) => {
+      if (track.kind !== LivekitClient.Track.Kind.Audio) return;
+      const audio = track.attach();
+      audio.autoplay = true;
+      byId("remoteAudio").appendChild(audio);
     });
+    room.on(LivekitClient.RoomEvent.TrackUnsubscribed, (track) => track.detach().forEach((element) => element.remove()));
+    room.on(LivekitClient.RoomEvent.Disconnected, () => {
+      room = null;
+      updateConnection(false);
+    });
+    await room.connect(credentials.url, credentials.token);
+    await room.localParticipant.setMicrophoneEnabled(true);
+    updateConnection(true);
+    byId("connectionText").textContent = `Connected to ${credentials.room} as ${identity}.`;
+    showMessage("Microphone connected. You can start speaking.");
+  } catch (error) {
+    if (room) await room.disconnect().catch(() => {});
+    room = null;
+    showMessage(`Could not connect: ${error.message}`, "error");
+  } finally {
+    byId("connectBtn").disabled = false;
+  }
 }
 
-/**
- * Show message feedback
- */
-function showMessage(message, type = 'success') {
-    const messageDiv = document.getElementById('agentMessage');
-    messageDiv.textContent = message;
-    messageDiv.className = `message ${type}`;
-    messageDiv.classList.remove('hidden');
-    
-    // Auto-hide after 5 seconds
-    setTimeout(() => {
-        messageDiv.classList.add('hidden');
-    }, 5000);
+function updateConnection(connected) {
+  byId("connectBtn").classList.toggle("hidden", connected);
+  byId("disconnectBtn").classList.toggle("hidden", !connected);
+  byId("identity").disabled = connected;
 }
 
-/**
- * Handle Enter key in input fields
- */
-document.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') {
-        if (e.target.id === 'identity') {
-            generateToken();
-        }
-    }
+async function disconnectFromRoom() {
+  if (room) await room.disconnect();
+  room = null;
+  updateConnection(false);
+  byId("connectionText").textContent = "Disconnected from the voice room.";
+}
+
+async function startAgent() {
+  byId("startAgentBtn").disabled = true;
+  try {
+    const result = await api("/start_agent", { method: "POST" });
+    showMessage(result.message);
+    await checkStatus();
+  } catch (error) {
+    showMessage(error.message, "error");
+  } finally {
+    byId("startAgentBtn").disabled = false;
+  }
+}
+
+async function stopAgent() {
+  byId("stopAgentBtn").disabled = true;
+  try {
+    const result = await api("/stop_agent", { method: "POST" });
+    showMessage(result.message);
+    await checkStatus();
+  } catch (error) {
+    showMessage(error.message, "error");
+  } finally {
+    byId("stopAgentBtn").disabled = false;
+  }
+}
+
+byId("connectBtn").addEventListener("click", connectToRoom);
+byId("disconnectBtn").addEventListener("click", disconnectFromRoom);
+byId("startAgentBtn").addEventListener("click", startAgent);
+byId("stopAgentBtn").addEventListener("click", stopAgent);
+byId("identity").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !room) connectToRoom();
 });
+window.addEventListener("beforeunload", () => { if (room) room.disconnect(); });
+checkStatus();
+setInterval(checkStatus, 3000);

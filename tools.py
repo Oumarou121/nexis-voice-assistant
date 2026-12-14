@@ -1,7 +1,9 @@
+"""Deterministic, in-memory smart-home actions exposed to the voice agent."""
+
 from enum import Enum
 
 
-class Room(Enum):
+class Room(str, Enum):
     LIVING_ROOM = "living_room"
     BEDROOM = "bedroom"
     KITCHEN = "kitchen"
@@ -12,34 +14,27 @@ class Room(Enum):
 _light_state = {room: False for room in Room}
 
 
+def _room(value: str) -> Room:
+    try:
+        return Room(value.strip().lower())
+    except (ValueError, AttributeError) as exc:
+        choices = ", ".join(room.value for room in Room)
+        raise ValueError(f"Unknown room '{value}'. Choose one of: {choices}.") from exc
 
 
 def turn_on_light(room: str) -> str:
-    try:
-        r = Room(room)
-    except ValueError:
-        raise ValueError(f"Unknown room: {room}")
-    _light_state[r] = True
-    return f"The light in the {r.value} is now ON."
-
-
+    selected = _room(room)
+    _light_state[selected] = True
+    return f"The simulated light in the {selected.value.replace('_', ' ')} is now on."
 
 
 def turn_off_light(room: str) -> str:
-    try:
-     r = Room(room)
-    except ValueError:
-        raise ValueError(f"Unknown room: {room}")
-    _light_state[r] = False
-    return f"The light in the {r.value} is now OFF."
-
-
+    selected = _room(room)
+    _light_state[selected] = False
+    return f"The simulated light in the {selected.value.replace('_', ' ')} is now off."
 
 
 def get_light_status(room: str) -> str:
-    try:
-        r = Room(room)
-    except ValueError:
-        raise ValueError(f"Unknown room: {room}")
-    state = "ON" if _light_state[r] else "OFF"
-    return f"The light in the {r.value} is currently {state}."
+    selected = _room(room)
+    state = "on" if _light_state[selected] else "off"
+    return f"The simulated light in the {selected.value.replace('_', ' ')} is currently {state}."
